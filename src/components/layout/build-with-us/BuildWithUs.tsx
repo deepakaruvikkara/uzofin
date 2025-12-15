@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import "./build-with-us.scss";
 import Button from "../../shared/Button/Button";
 

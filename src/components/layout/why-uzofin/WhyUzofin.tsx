@@ -1,4 +1,4 @@
-import { ArrowUpRight, Link } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import "./why-uzofin.scss";
 
 export default function WhyUzofin() {
