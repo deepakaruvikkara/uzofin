@@ -1,0 +1,42 @@
+@import "./reset";
+@import "./variables";
+@import "./mixins";
+@import "./typography";
+
+/* Global base styles */
+body {
+  background: #020205;
+  color: #e9f0ff;
+}
+
+.container {
+  @include container(1450px, 1.25rem);
+  margin-inline: auto;
+}
+
+.gradient-text-1 {
+  background: $title-gradient1;
+}
+.gradient-text-2 {
+  background: $title-gradient2;
+}
+.gradient-text-3 {
+  background: $title-gradient3;
+}
+.gradient-text-4 {
+  background: $title-gradient4;
+}
+.gradient-text-5 {
+  background: $title-gradient5;
+}
+
+.gradient-text-1,
+.gradient-text-2,
+.gradient-text-3,
+.gradient-text-4,
+.gradient-text-5 {
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}

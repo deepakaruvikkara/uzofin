@@ -1,0 +1,82 @@
+@import "../../../styles/mixins";
+
+.why-uzofin {
+  background-color: #030303;
+  padding: 0px 0 64px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  .header {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 64px;
+    .support-text {
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.25rem); // 36px
+      color: #37ccf7;
+    }
+    .title {
+      font-size: clamp(2.5rem, 1.75rem + 2.8vw, 5rem); // 80px
+      line-height: 100%;
+      color: #ffffff;
+      margin-bottom: 16px;
+      span {
+        font-weight: 600;
+      }
+    }
+    .para {
+      font-size: clamp(1rem, 0.85rem + 1vw, 1.25rem); // 20px
+      letter-spacing: 2%;
+      color: rgba(196, 196, 196, 1);
+    }
+  }
+}
+
+.scroll-wrapper {
+  font-size: 15px;
+  padding-block: 8px;
+  overflow: hidden;
+  user-select: none;
+
+  --gap: 20px;
+  display: flex;
+  gap: var(--gap);
+  &.reverse {
+    ul {
+      animation-direction: reverse;
+    }
+  }
+  &:hover {
+    ul {
+      animation-play-state: paused;
+    }
+  }
+  ul {
+    list-style: none;
+    flex-shrink: 0;
+    min-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+
+    animation: scroll 10s linear infinite;
+  }
+
+  .sroll-wrapper-item {
+    padding: 27px 26px;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem); // 20px
+    @include tablet {
+      padding: 16px;
+    }
+  }
+  .sroll-item-title {
+    @include flex(row, space-between, center, nowrap, 16px);
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}

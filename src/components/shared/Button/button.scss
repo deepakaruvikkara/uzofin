@@ -1,0 +1,133 @@
+@import "../../../styles/variables";
+@import "../../../styles/mixins";
+
+/* ===============================
+   BASE BUTTON
+================================ */
+
+$radius-pill: 999px;
+$transition-fast: 0.5s ease;
+
+$primary-gradient: linear-gradient(98.88deg, #8c01fa -2.99%, #000000 102.28%);
+
+$primary-hover-gradient: linear-gradient(
+  98.88deg,
+  #8c01fa -2.99%,
+  #8c01fa 102.28%
+);
+
+$secondary-gradient: linear-gradient(90deg, #ba9cff 0%, #300056 100%);
+$secondary-hover-gradient: linear-gradient(270deg, #ba9cff 0%, #300056 100%);
+
+/* ===============================
+   BUTTON BASE
+================================ */
+
+.button {
+  @include flex(row, space-between, center, nowrap, 16px);
+
+  gap: 10px;
+  padding: 14px 28px;
+
+  border-radius: $radius-pill;
+  border: 1px solid transparent;
+
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+  color: #fff;
+
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  transition: transform $transition-fast, box-shadow $transition-fast,
+    background $transition-fast;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ===============================
+     SIZES
+  ================================ */
+
+  &--md {
+    padding: 14px 28px;
+    font-size: 14px;
+  }
+
+  &--lg {
+    padding: 18px 36px;
+    font-size: 16px;
+    @include tablet {
+      padding: 10px 26px;
+      font-size: 14px;
+    }
+  }
+
+  /* ===============================
+     PRIMARY
+  ================================ */
+
+  &--primary {
+    background: $primary-gradient;
+    border-color: #8c01fa;
+
+    &:hover {
+      border-color: transparent;
+      background: $primary-hover-gradient;
+    }
+  }
+
+  /* ===============================
+     SECONDARY
+  ================================ */
+
+  &--secondary {
+    background: transparent;
+    position: relative;
+    border: none;
+    background: $secondary-gradient;
+    &::after {
+      content: "";
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      background-color: #000;
+      position: absolute;
+      left: 1px;
+      top: 1px;
+      border-radius: $radius-pill;
+    }
+
+    &:hover {
+      background: $secondary-hover-gradient;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  /* ===============================
+     CONTENT
+  ================================ */
+
+  &__label,
+  &__icon {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    transition: transform $transition-fast;
+  }
+
+  &:hover &__icon {
+    transform: translateX(4px);
+  }
+}

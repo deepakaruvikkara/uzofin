@@ -1,0 +1,138 @@
+/* =====================================
+   LAYOUT MIXINS
+===================================== */
+
+/* Flex center (row by default) */
+
+@mixin flex(
+  $direction: row,
+  $justify: flex-start,
+  $align: stretch,
+  $wrap: nowrap,
+  $gap: 0
+) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+  gap: $gap;
+}
+
+/* Container */
+@mixin container($max: 1450px, $padding: 1rem) {
+  width: min($max, 100% - ($padding * 2));
+  margin-inline: auto;
+}
+
+/* =====================================
+   TYPOGRAPHY MIXINS
+===================================== */
+
+@mixin solid-text-stroke(
+  $strokeWidth: 1px,
+  $fillColor: #ffffff,
+  $strokeColor: #7a1cff
+) {
+  color: $fillColor;
+
+  /* Main stroke */
+  -webkit-text-stroke: $strokeWidth $strokeColor;
+
+  /* Firefox fallback */
+  text-shadow: -#{$strokeWidth} 0 0 $strokeColor,
+    #{$strokeWidth} 0 0 $strokeColor, 0 -#{$strokeWidth} 0 $strokeColor,
+    0 #{$strokeWidth} 0 $strokeColor,
+    -#{$strokeWidth} -#{$strokeWidth} 0 $strokeColor,
+    #{$strokeWidth} -#{$strokeWidth} 0 $strokeColor,
+    -#{$strokeWidth} #{$strokeWidth} 0 $strokeColor,
+    #{$strokeWidth} #{$strokeWidth} 0 $strokeColor;
+}
+
+/* Fluid text */
+@mixin fluid-text($min, $max) {
+  font-size: clamp(#{$min}px, 2vw, #{$max}px);
+}
+
+/* Heading style */
+@mixin heading($weight: 700) {
+  font-weight: $weight;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* =====================================
+   BUTTON MIXINS
+===================================== */
+
+/* Base button */
+@mixin btn-base {
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+/* Primary gradient button */
+@mixin btn-primary {
+  @include btn-base;
+  background: linear-gradient(90deg, $accent1, $accent2);
+  color: white;
+  box-shadow: 0 8px 30px rgba(126, 20, 178, 0.25);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(126, 20, 178, 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Ghost button */
+@mixin btn-ghost {
+  @include btn-base;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: $text-light;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* =====================================
+   RESPONSIVE MIXINS
+===================================== */
+
+@mixin mobile {
+  @media (max-width: 600px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 1201px) {
+    @content;
+  }
+}
+
+/* =====================================
+   UTILITIES
+===================================== */
+
+/* Text gradient */
+@mixin text-gradient($from: $accent1, $to: $accent2) {
+  background: linear-gradient(90deg, $from, $to);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -1,0 +1,167 @@
+@import "../../../styles/mixins";
+
+.footer {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.container {
+  @include container;
+}
+
+/* ===============================
+   TOP
+================================ */
+
+.top {
+  @include flex(row, space-between, flex-start, wrap, 4rem);
+  padding: 4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  border-top: 1px solid #38377d;
+
+  @include tablet {
+    gap: 3rem;
+  }
+}
+
+/* ===============================
+   BRAND
+================================ */
+
+.brand {
+  max-width: 320px;
+  @include tablet {
+    max-width: 100%;
+  }
+
+  .logo {
+    height: 84px;
+    width: auto;
+    margin-bottom: 16px;
+    display: block;
+
+    span {
+      color: #4cc9f0;
+    }
+  }
+
+  .tagline {
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(196, 196, 196, 0.6);
+  }
+}
+
+/* ===============================
+   LINKS
+================================ */
+
+.links {
+  @include flex(row, flex-start, flex-start, wrap, 4rem);
+
+  @include mobile {
+    gap: 2.5rem;
+  }
+}
+
+.column {
+  min-width: 160px;
+  @include tablet {
+    min-width: 200px;
+  }
+
+  h4 {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    background: linear-gradient(0deg, #37ccf7 0%, #39105e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+  }
+
+  ul {
+    @include flex(column, flex-start, flex-start, nowrap, 0.75rem);
+
+    li {
+      font-size: 14px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+      width: 100%;
+
+      a {
+        position: relative;
+        transition: color 0.25s ease, transform 0.25s ease;
+        display: inline-block;
+        height: 18px;
+        &:hover {
+          color: #ffffff;
+          font-size: 14.2px;
+        }
+      }
+    }
+  }
+}
+
+/* ===============================
+   SOCIAL
+================================ */
+
+.social {
+  li {
+    @include flex(row, flex-start, center, nowrap, 0.75rem);
+  }
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  @include flex(row, center, center);
+  background: linear-gradient(
+    40.65deg,
+    rgba(112, 88, 238, 0.16) -6.43%,
+    rgba(201, 77, 181, 0.16) 37.74%,
+    rgba(216, 165, 87, 0.16) 76.91%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  color: white;
+  font-size: 12px;
+  transition: background ease 0.3s, border-color ease 0.3s;
+  &:hover {
+    background: none;
+    border-color: transparent;
+
+    svg {
+      color: linear-gradient(0deg, #37ccf7 0%, #39105e 100%) !important;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+/* ===============================
+   BOTTOM
+================================ */
+
+.bottom {
+  @include flex(row, space-between, center);
+  padding: 1.5rem 0;
+  font-size: 13px;
+
+  @include mobile {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

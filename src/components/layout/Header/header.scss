@@ -1,0 +1,165 @@
+@import "../../../styles/mixins";
+
+.appHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 24px 0;
+  width: 100%;
+  background-color: rgba(3, 3, 3, 0.5);
+  z-index: 5;
+  transition: all 0.3s ease;
+
+  @include tablet {
+    padding: 16px 0;
+  }
+
+  &.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  &.released {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .container {
+    @include flex(row, space-between, center, nowrap, 16px);
+  }
+  .logo {
+    img {
+      @include tablet {
+        height: 40px;
+      }
+    }
+  }
+  .nav {
+    @include flex(row, flex-start, center, nowrap, 6px);
+    gap: 36px;
+    font-size: 14px;
+    &.desktop {
+      @include tablet {
+        display: none;
+      }
+    }
+    .nav-item {
+      @include flex(row, center, center, nowrap, 6px);
+      color: rgba(255, 255, 255, 0.7);
+      height: 26px;
+      font-size: 16px;
+      font-weight: 500;
+      .dropdown-arrow {
+        color: rgba(255, 255, 255, 0.7);
+        transition: color 0.25s ease, transform 0.25s ease;
+        transform-origin: center center;
+      }
+    }
+
+    a,
+    .dropdown {
+      span {
+        cursor: pointer;
+        position: relative;
+        transition: color 0.25s ease, transform 0.25s ease;
+
+        &:hover {
+          color: #ffffff;
+          transform: translateY(-1px);
+        }
+      }
+    }
+
+    .dropdown {
+      span {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      &:hover {
+        span,
+        svg {
+          color: #ffffff;
+        }
+        .dropdown-arrow {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .active {
+      color: #ffffff;
+    }
+  }
+}
+.cta {
+  &.desktop {
+    @include tablet {
+      display: none;
+    }
+  }
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  @include tablet {
+    display: block;
+  }
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+  position: absolute;
+  inset: 80px 0 auto 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(12px);
+  transform: translateY(-20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+
+  nav {
+    padding: 2rem;
+    @include flex(column, flex-start, stretch, nowrap, 24px);
+
+    a {
+      color: white;
+      font-size: 18px;
+    }
+  }
+
+  &.open {
+    transform: translateY(-8px);
+    pointer-events: auto;
+    @include tablet {
+      opacity: 1;
+    }
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+// .desktop {
+//   @include tablet {
+//     display: none;
+//   }
+// }
+
+// .hamburger {
+//   @include tablet {
+//     display: block;
+//   }
+// }

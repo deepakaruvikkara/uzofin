@@ -1,0 +1,23 @@
+@import "../../../styles/mixins";
+.powering-tools {
+  background-color: #030303;
+  padding: 124px 0 48px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  @include tablet {
+    padding: 60px 0;
+  }
+  h5 {
+    color: #37ccf7;
+    text-transform: uppercase;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem); // 20px
+  }
+  .powering-tools-wrapper {
+    margin-top: 32px;
+    @include flex(row, space-between, center, wrap, 32px);
+    img {
+      height: 38px;
+    }
+  }
+}

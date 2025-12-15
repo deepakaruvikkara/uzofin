@@ -1,0 +1,56 @@
+@import "../../../styles/mixins";
+
+.the-future {
+  background-color: #000000;
+  padding: 80px 0 48px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  min-height: 570px;
+  @include tablet {
+    padding: 40px 0 48px;
+    min-height: 300px;
+  }
+  &::after {
+    position: absolute;
+    width: 870px;
+    height: 404px;
+    content: "";
+    background: url(../../../assets/Abstract.svg) no-repeat center center;
+    background-size: cover;
+    top: -59px;
+    left: 368px;
+    display: block;
+    @include tablet {
+      width: 100%;
+      background-size: 80%;
+      height: 100%;
+      left: 0;
+    }
+  }
+  .header {
+    text-align: center;
+    position: relative;
+    max-width: 962px;
+    margin-inline: auto;
+    z-index: 2;
+    .support-text {
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.25rem); // 36px
+      color: #37ccf7;
+    }
+    .title {
+      font-size: clamp(3rem, 2.25rem + 3vw, 6rem); // 96px
+      line-height: 1;
+      color: #ffffff;
+      margin-bottom: 16px;
+      font-weight: 300;
+      span {
+        font-weight: 500;
+      }
+    }
+  }
+  .button-wrapper {
+    padding-top: 96px;
+    @include flex(row, center, center, nowrap, 16px);
+  }
+}

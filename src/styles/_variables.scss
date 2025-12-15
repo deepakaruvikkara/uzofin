@@ -1,0 +1,30 @@
+$primary-color: #4a4a4a;
+$secondary-color: #ff6600;
+
+$title-gradient1: linear-gradient(90deg, #00fff3 0%, #ab5eff 100%);
+$title-gradient2: linear-gradient(261.81deg, #19fb9b -8.01%, #8c01fa 100%);
+
+$title-gradient3: linear-gradient(260.33deg, #0047ff -13.37%, #00bcd4 109.53%);
+$title-gradient4: linear-gradient(265.11deg, #00ffbd -5.84%, #025b8c 111.58%);
+$title-gradient5: linear-gradient(
+  78.75deg,
+  #714dff 0%,
+  #9c83ff 59.62%,
+  #e151ff 77.97%
+);
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #000000;
+  color: #ffffff;
+}
